@@ -1,0 +1,12 @@
+# Build output
+/target/
+/dist/
+*.pdb
+*.ilk
+
+# Local test and editor files
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

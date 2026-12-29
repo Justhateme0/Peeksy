@@ -1,0 +1,35 @@
+[package]
+name = "peeksy"
+version = "1.0.2"
+edition = "2024"
+description = "Find visible text anywhere on Windows"
+publish = false
+
+[dependencies]
+anyhow = "1"
+eframe = { version = "=0.33.3", default-features = false, features = ["default_fonts", "glow"] }
+image = { version = "0.25", default-features = false }
+raw-window-handle = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = { version = "0.17", default-features = false }
+windows = { version = "0.62", features = ["Media_Ocr", "Globalization", "Graphics_Imaging", "Storage_Streams", "Foundation_Collections", "Win32_System_WinRT", "Win32_UI_Shell", "Win32_System_Com", "Win32_System_Ole", "Win32_UI_Shell_Common"] }
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader",
+  "Win32_System_Threading", "Win32_System_Com", "Win32_Security",
+  "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_Globalization", "Win32_System_Registry",
+  "Win32_Graphics_Dwm", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_Storage_FileSystem", "Win32_Media_Multimedia"
+] }
+
+[build-dependencies]
+embed-resource = "3"
+ico = "0.6"
+
+[profile.release]
+opt-level = 2
+strip = "symbols"
+lto = false
+codegen-units = 8
+
+
